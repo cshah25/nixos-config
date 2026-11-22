@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   osConfig,
   lib,
@@ -19,8 +18,8 @@ let
 in
 lib.mkIf osConfig.sys.office.enable {
   home.packages = [
-    pkgs.stable.libreoffice
     pkgs.stable.zoom-us
+    pkgs.euro-office-desktopeditors
     mailspring-wrapped
   ];
 
