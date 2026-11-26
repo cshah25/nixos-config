@@ -63,6 +63,13 @@
 
   systemd.services.NetworkManager-wait-online.enable = false;
 
+  # Pin the Wi-Fi regulatory domain to Canada. Without it the regdom falls back to WORLD (00)
+  # at the start of every roam, which disables 6 GHz and makes roams to 6 GHz eduroam APs fail
+  hardware.wirelessRegulatoryDatabase = true;
+  boot.extraModprobeConfig = ''
+    options cfg80211 ieee80211_regdom=CA
+  '';
+
   # Install Limine at the UEFI fallback path (EFI/BOOT/BOOTX64.EFI) instead of relying on
   # a firmware boot entry, so this drive boots when moved between the Dell and the ThinkPad
   boot.loader.efi.canTouchEfiVariables = false;
