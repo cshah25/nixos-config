@@ -14,6 +14,11 @@
     inputs.nixos-hardware.nixosModules.common-pc-ssd
   ];
 
+  # btrfs zstd compression (merged with subvol options from hardware-configuration.nix)
+  fileSystems."/".options = [ "compress=zstd" "noatime" ];
+  fileSystems."/home".options = [ "compress=zstd" "noatime" ];
+  fileSystems."/nix".options = [ "compress=zstd" "noatime" ];
+
   sys = {
     desktop = {
       plasma.enable = false;
