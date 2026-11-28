@@ -36,7 +36,7 @@ lib.mkIf osConfig.sys.development.enable {
     pkgs.texlab # LaTeX
     pkgs.zathura # Minimal PDF viewer for LaTeX live preview
     pkgs.gnumake
-    pkgs.stable.texlive.combined.scheme-medium
+    pkgs.stable.texliveMedium
     pkgs.docker-compose
     pkgs.dotnet-sdk_10
     pkgs.openssl
