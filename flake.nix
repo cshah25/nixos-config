@@ -2,7 +2,7 @@
   description = "Multi-host NixOS and Home Manager configuration";
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
 
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     # No nixpkgs follows: the kernel patches are pinned to this flake's own nixpkgs
