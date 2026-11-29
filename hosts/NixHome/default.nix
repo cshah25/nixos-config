@@ -83,13 +83,15 @@
   networking.interfaces.enp7s0.wakeOnLan.enable = true;
 
   fileSystems."/mnt/storage" = {
-    device = "/dev/disk/by-uuid/1456bb2e-df41-479f-acae-868420c1bc3a";
-    fsType = "ext4";
-    options = [
-      "defaults"
-      "nofail"
-      "x-systemd.device-timeout=5s"
-    ];
+    device = "/dev/disk/by-label/STORAGE";
+    fsType = "btrfs";
+    options = [ "subvol=games" "compress=zstd" "noatime" "nofail" ];
+  };
+
+  fileSystems."/mnt/storage/SteamLibrary" = {
+    device = "/dev/disk/by-label/STORAGE";
+    fsType = "btrfs";
+    options = [ "subvol=steam" "compress=zstd" "noatime" "nofail" ];
   };
 
   fileSystems."/mnt/storage2" = {
