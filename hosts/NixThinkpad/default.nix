@@ -11,6 +11,12 @@
     inputs.nixos-hardware.nixosModules.lenovo-thinkpad-e14-amd
   ];
 
+  # btrfs zstd compression (merged with subvol options from hardware-configuration.nix)
+  fileSystems."/".options = [ "compress=zstd" "noatime" ];
+  fileSystems."/home".options = [ "compress=zstd" "noatime" ];
+  fileSystems."/nix".options = [ "compress=zstd" "noatime" ];
+  services.btrfs.autoScrub.enable = true;
+
   sys = {
     desktop = {
       plasma.enable = false;
