@@ -11,12 +11,6 @@
     inputs.nixos-hardware.nixosModules.lenovo-thinkpad-e14-amd
   ];
 
-  # btrfs zstd compression (merged with subvol options from hardware-configuration.nix)
-  fileSystems."/".options = [ "compress=zstd" "noatime" ];
-  fileSystems."/home".options = [ "compress=zstd" "noatime" ];
-  fileSystems."/nix".options = [ "compress=zstd" "noatime" ];
-  services.btrfs.autoScrub.enable = true;
-
   sys = {
     desktop = {
       plasma.enable = false;
@@ -111,15 +105,22 @@
         Restart = "on-failure";
       };
     };
+  # btrfs zstd compression (merged with subvol options from hardware-configuration.nix)
+  fileSystems."/".options = [ "compress=zstd" "noatime" ];
+  fileSystems."/home".options = [ "compress=zstd" "noatime" ];
+  fileSystems."/nix".options = [ "compress=zstd" "noatime" ];
+  services.btrfs.autoScrub.enable = true;
 
   fileSystems."/mnt/storage" = {
-    device = "/dev/disk/by-uuid/705be8ac-6fb3-4858-b83d-6a6e92b1c9d2";
-    fsType = "ext4";
-    options = [
-      "defaults"
-      "nofail"
-      "x-systemd.device-timeout=5s"
-    ];
+    device = "/dev/disk/by-label/STORAGE";
+    fsType = "btrfs";
+    options = [ "subvol=storage" "compress=zstd" "noatime" "nofail" ];
+  };
+
+  fileSystems."/mnt/storage/Nextcloud" = {
+    device = "/dev/disk/by-label/STORAGE";
+    fsType = "btrfs";
+    options = [ "subvol=nextcloud" "compress=zstd" "noatime" "nofail" ];
   };
 
   hardware.graphics.enable = true;
