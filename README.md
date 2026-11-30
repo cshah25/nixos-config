@@ -159,7 +159,7 @@ Here is the concise summary of your `users/rayu/` modules, matching the exact le
 * `niri.nix`: Niri compositor config files; display outputs come from `sys.monitors`.
 * `umbriel.nix`: Umbriel config files (linked live into the repo like Mango's), and output sections from `sys.monitors`.
 * `nvim.nix`: Neovim setup; `lua/` is linked live into the repo, so edits apply without a rebuild.
-* `office.nix`: Office tools and Mailspring email client wrapper.
+* `office.nix`: Office tools and the Thunderbird email client.
 * `packages.nix`: Miscellaneous base utilities and dynamic DE apps.
 * `services.nix`: User-level background services like the OneDrive rclone mount.
 * `theme.nix`: GTK settings, dark mode, cursor, and icon themes.
