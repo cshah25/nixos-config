@@ -95,10 +95,26 @@
   };
 
   fileSystems."/mnt/storage2" = {
-    device = "/dev/disk/by-uuid/4b609e47-bd17-41a3-b601-d76fbfe4c9fe";
-    fsType = "ext4";
+    device = "/dev/disk/by-label/STORAGE2";
+    fsType = "btrfs";
     options = [
-      "defaults"
+      "subvol=data"
+      "compress=zstd"
+      "noatime"
+      "nofail"
+      "x-systemd.device-timeout=5s"
+      "x-systemd.mount-timeout=5s"
+    ];
+  };
+
+  # Nextcloud client sync folder (localPath=/mnt/storage2/Nextcloud/)
+  fileSystems."/mnt/storage2/Nextcloud" = {
+    device = "/dev/disk/by-label/STORAGE2";
+    fsType = "btrfs";
+    options = [
+      "subvol=nextcloud"
+      "compress=zstd"
+      "noatime"
       "nofail"
       "x-systemd.device-timeout=5s"
       "x-systemd.mount-timeout=5s"
