@@ -49,7 +49,21 @@
       alias gcl='git clone'
       alias gl='git log'
 
-      # Distrobox 
+      # Unknown command -> try `nix run nixpkgs#<cmd> -- <args>`
+      command_not_found_handler() {
+        local cmd="$1"
+        shift
+        if [[ "$cmd" =~ '^[A-Za-z_][A-Za-z0-9_+-]*$' ]] \
+          && nix eval --raw "nixpkgs#$cmd.name" &>/dev/null; then
+          print -u2 "zsh: $cmd not installed, running from nixpkgs#$cmd"
+          nix run "nixpkgs#$cmd" -- "$@"
+          return $?
+        fi
+        print -u2 "zsh: command not found: $cmd (and not in nixpkgs)"
+        return 127
+      }
+
+      # Distrobox
       pybox() {
         if [[ -z "$1" ]]; then
             echo "Error: No target directory provided."
