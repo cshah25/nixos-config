@@ -17,7 +17,6 @@ let
 
   # Space IDs (changing an ID re-creates the space and loses its tabs)
   personalSpace = "d7e69647-9aae-4e3e-9dc8-b8537ae9568f";
-  universitySpace = "2096a813-b21a-4cd0-8a73-8eb083736403";
 in
 
 {
@@ -164,66 +163,6 @@ in
                 primary = false;
               }
             ];
-          };
-          pins."Proton Mail" = {
-            id = "f5b0489a-d495-4179-8afe-1be4ca9a532d";
-            url = "https://mail.protonmail.com";
-            position = 201;
-          };
-        };
-        "University" = {
-          id = universitySpace;
-          position = 2000;
-          icon = "🎓";
-          theme = {
-            opacity = 0.5;
-            colors = [
-              {
-                red = 3;
-                green = 68;
-                blue = 34;
-                algorithm = "analogous";
-                lightness = 14;
-                position = {
-                  x = 156;
-                  y = 195;
-                };
-              }
-              {
-                red = 3;
-                green = 54;
-                blue = 73;
-                algorithm = "analogous";
-                lightness = 14;
-                position = {
-                  x = 152;
-                  y = 172;
-                };
-                primary = false;
-              }
-              {
-                red = 28;
-                green = 68;
-                blue = 3;
-                algorithm = "analogous";
-                lightness = 14;
-                position = {
-                  x = 177;
-                  y = 207;
-                };
-                primary = false;
-              }
-            ];
-          };
-          pins."Canvas" = {
-            id = "a754e236-ed2c-4f2e-ae1b-738981ea6c3c";
-            url = "https://canvas.ualberta.ca";
-            position = 301;
-          };
-          pins."Bear Tracks" = {
-            id = "2b46c918-cfe0-48ed-b512-a054afabd69b";
-            url = "https://uab.ca/beartracks";
-            position = 302;
           };
         };
       };
