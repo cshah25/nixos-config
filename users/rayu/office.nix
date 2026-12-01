@@ -7,6 +7,7 @@
 
 lib.mkIf osConfig.sys.office.enable {
   home.packages = [
+    pkgs.stable.iotas
     pkgs.stable.zoom-us
     pkgs.euro-office-desktopeditors
   ];
