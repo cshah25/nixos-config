@@ -13,7 +13,7 @@
     ./mango.nix
     ./umbriel.nix
     ./mime.nix
-    ./thunar.nix
+    ./yazi.nix
     ./services.nix
     ./zsh.nix
     ./git.nix

@@ -44,34 +44,41 @@ let
   '';
 in
 {
-  # Thunar Custom Actions (uca.xml)
-  home.file.".config/Thunar/uca.xml".text = ''
-    <?xml version="1.0" encoding="UTF-8"?>
-    <actions>
-    <action>
-      <icon>utilities-terminal</icon>
-      <name>Open Terminal Here</name>
-      <submenu></submenu>
-      <unique-id>1786725824088131-1</unique-id>
-      <command>exo-open --working-directory %f --launch TerminalEmulator</command>
-      <description>Example for a custom action</description>
-      <range></range>
-      <patterns>*</patterns>
-      <startup-notify/>
-      <directories/>
-    </action>
-    <action>
-      <icon>document-pdf</icon>
-      <name>Merge PDFs</name>
-      <submenu>PDF</submenu>
-      <unique-id>merge-pdfs-1</unique-id>
-      <command>${mergePdfsScript} %F</command>
-      <description>Merge selected PDFs</description>
-      <range></range>
-      <patterns>*.pdf;*.PDF</patterns>
-      <other-files/>
-      <text-files/>
-    </action>
-    </actions>
-  '';
+  programs.yazi = {
+    enable = true;
+    enableZshIntegration = true;
+    shellWrapperName = "y"; # `y` opens yazi and cd's to its last directory on exit
+
+    settings.mgr = {
+      show_hidden = false;
+      sort_by = "natural";
+      sort_dir_first = true;
+    };
+
+    keymap.mgr.prepend_keymap = [
+      {
+        # Ported from the old Thunar "Open Terminal Here" action
+        on = [ "T" ];
+        run = "shell --orphan -- alacritty --working-directory \"$PWD\"";
+        desc = "Open terminal here";
+      }
+      {
+        # Ported from the old Thunar "Merge PDFs" action (select files with <Space> first)
+        on = [ "M" "p" ];
+        run = "shell -- ${mergePdfsScript} \"$@\"";
+        desc = "Merge selected PDFs";
+      }
+    ];
+  };
+
+  # GUI launcher so `xdg-open <dir>`, browsers' "show in folder", etc. open yazi in a terminal
+  xdg.desktopEntries.yazi = {
+    name = "Yazi";
+    genericName = "File Manager";
+    icon = "system-file-manager";
+    exec = "alacritty --class yazi -e yazi %u";
+    terminal = false;
+    categories = [ "System" "FileTools" "FileManager" ];
+    mimeType = [ "inode/directory" ];
+  };
 }

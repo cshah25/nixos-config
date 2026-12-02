@@ -73,16 +73,6 @@ in
     # Also installs xdg-desktop-portal-umbriel for screen sharing and registers the greeter session
     programs.umbriel.enable = cfg.umbriel.enable;
 
-    # Enable system-level Thunar and Xfconf for tiling WMs (provides D-Bus services and settings backend)
-    programs.thunar = lib.mkIf tiling {
-      enable = true;
-      plugins = [
-        pkgs.thunar-archive-plugin
-        pkgs.thunar-volman
-      ];
-    };
-    programs.xfconf.enable = lib.mkDefault tiling;
-
     # Configure xdg portal for Mango WM screen sharing & desktop integration
     xdg.portal = lib.mkIf cfg.mango.enable {
       enable = true;

@@ -19,7 +19,7 @@ let
     else if isGnome then
       [ "org.gnome.Nautilus.desktop" ]
     else
-      [ "thunar.desktop" ]; # tiling WMs: Mango, Niri
+      [ "yazi.desktop" ]; # tiling WMs: Mango, Niri
 
   # Target desktop files
   codeEditor = [ "code.desktop" ];
