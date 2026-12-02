@@ -15,6 +15,10 @@
       url = "github:cshah25/kapsule";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    portwho = {
+      url = "github:cshah25/portwho";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     mangowm = {
       url = "github:mangowm/mango";
       inputs.nixpkgs.follows = "nixpkgs";

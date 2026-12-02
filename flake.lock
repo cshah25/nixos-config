@@ -284,6 +284,26 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
+    "portwho": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796179869,
+        "narHash": "sha256-uMkWmK9m2IIlm0icupu8tEW+lCbJoY0YWjMIz6e1wpw=",
+        "owner": "cshah25",
+        "repo": "portwho",
+        "rev": "c46dceae8d1c01d610cd376bc5f8f3a60e57624e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cshah25",
+        "repo": "portwho",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
@@ -294,6 +314,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-stable": "nixpkgs-stable",
+        "portwho": "portwho",
         "umbriel": "umbriel",
         "zen-browser": "zen-browser"
       }

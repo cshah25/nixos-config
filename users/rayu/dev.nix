@@ -49,6 +49,7 @@ lib.mkIf osConfig.sys.development.enable {
     pkgs.rustfmt
     pkgs.rust-analyzer
     inputs.kapsule.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.portwho.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   programs.java.enable = true;
