@@ -26,7 +26,7 @@
 "Mod+Return" = { action = "spawn alacritty", repeat = false }
 "Mod+B" = { action = "spawn xdg-open http://", repeat = false }
 "Mod+C" = { action = "spawn code", repeat = false }
-"Mod+E" = { action = "spawn alacritty --class yazi -e yazi", repeat = false }
+"Mod+E" = { action = "spawn kitty --class yazi yazi", repeat = false }
 
 # ─── Window Actions ───
 "Mod+Q" = { action = "window-close", repeat = false }

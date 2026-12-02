@@ -55,6 +55,29 @@ in
       sort_dir_first = true;
     };
 
+    # Catppuccin Mocha colors (matches Alacritty). The preset theme leaves the mode
+    # text at the default fg, which is unreadable on the light blue badge.
+    theme = {
+      mode = {
+        normal_main = { fg = "#1e1e2e"; bg = "#89b4fa"; bold = true; };
+        normal_alt = { fg = "#89b4fa"; bg = "#313244"; };
+        select_main = { fg = "#1e1e2e"; bg = "#a6e3a1"; bold = true; };
+        select_alt = { fg = "#a6e3a1"; bg = "#313244"; };
+        unset_main = { fg = "#1e1e2e"; bg = "#f2cdcd"; bold = true; };
+        unset_alt = { fg = "#f2cdcd"; bg = "#313244"; };
+      };
+      status = {
+        perm_sep = { fg = "#7f849c"; };
+        perm_type = { fg = "#89b4fa"; };
+        perm_read = { fg = "#f9e2af"; };
+        perm_write = { fg = "#f38ba8"; };
+        perm_exec = { fg = "#a6e3a1"; };
+        progress_label = { fg = "#cdd6f4"; bold = true; };
+        progress_normal = { fg = "#a6e3a1"; bg = "#45475a"; };
+        progress_error = { fg = "#f38ba8"; bg = "#45475a"; };
+      };
+    };
+
     keymap.mgr.prepend_keymap = [
       {
         # Ported from the old Thunar "Open Terminal Here" action
@@ -71,12 +94,25 @@ in
     ];
   };
 
+  # Alacritty has no terminal image protocol, so yazi falls back to blocky chafa
+  # previews there. Kitty supports the kitty graphics protocol for sharp previews,
+  # so the GUI launcher / Mod+E run yazi inside kitty.
+  programs.kitty = {
+    enable = true;
+    themeFile = "Catppuccin-Mocha";
+    font = {
+      name = "MesloLGS Nerd Font";
+      size = 12;
+    };
+    settings.confirm_os_window_close = 0;
+  };
+
   # GUI launcher so `xdg-open <dir>`, browsers' "show in folder", etc. open yazi in a terminal
   xdg.desktopEntries.yazi = {
     name = "Yazi";
     genericName = "File Manager";
     icon = "system-file-manager";
-    exec = "alacritty --class yazi -e yazi %u";
+    exec = "kitty --class yazi yazi %u";
     terminal = false;
     categories = [ "System" "FileTools" "FileManager" ];
     mimeType = [ "inode/directory" ];
