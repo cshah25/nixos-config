@@ -1,4 +1,10 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  osConfig,
+  ...
+}:
 
 let
   mergePdfsScript = pkgs.writeShellScript "merge-pdfs" ''
@@ -42,6 +48,35 @@ let
       exit 1
     fi
   '';
+
+  # Nextcloud client sync folder differs per host; fall back to the client's default
+  nextcloudDir =
+    lib.findFirst (d: osConfig.fileSystems ? ${d}) "${config.home.homeDirectory}/Nextcloud" [
+      "/mnt/storage2/Nextcloud" # NixHome
+      "/mnt/storage/Nextcloud" # NixThinkpad
+    ];
+
+  # `d` normally moves to trash, which fails inside the trash view (trash://).
+  # There, delete permanently instead.
+  smartRemove = pkgs.writeTextDir "main.lua" ''
+    --- @sync entry
+    return {
+      entry = function()
+        local cwd = cx.active.current.cwd
+        if cwd.spec.scheme == "trash" then
+          ya.emit("remove", { permanently = true })
+        else
+          ya.emit("remove", {})
+        end
+      end,
+    }
+  '';
+
+  bookmark = keys: dir: desc: {
+    on = [ "g" ] ++ keys;
+    run = "cd \"${dir}\"";
+    inherit desc;
+  };
 in
 {
   programs.yazi = {
@@ -78,7 +113,19 @@ in
       };
     };
 
+    plugins.smart-remove = smartRemove;
+
     keymap.mgr.prepend_keymap = [
+      # Favorites (g + key)
+      (bookmark [ "n" ] nextcloudDir "Go to Nextcloud")
+      (bookmark [ "r" ] "${nextcloudDir}/Resumes" "Go to Nextcloud/Resumes")
+      (bookmark [ "N" ] "${nextcloudDir}/Documents" "Go to Nextcloud/Documents")
+      (bookmark [ "o" ] "${config.home.homeDirectory}/Documents" "Go to ~/Documents")
+      {
+        on = [ "d" ];
+        run = "plugin smart-remove";
+        desc = "Trash selected files (permanently delete inside trash)";
+      }
       {
         # Ported from the old Thunar "Open Terminal Here" action
         on = [ "T" ];
