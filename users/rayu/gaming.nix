@@ -11,6 +11,5 @@ lib.mkIf osConfig.sys.gaming.enable {
     pkgs.heroic
     pkgs.protonup-qt
     pkgs.mangohud
-    pkgs.epic-games-launcher
   ];
 }
