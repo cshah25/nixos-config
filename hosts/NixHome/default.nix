@@ -34,7 +34,7 @@
         serial = "H4UR301432";
         width = 1920;
         height = 1080;
-        refresh = 60;
+        refresh = 75;
         scale = 1;
         x = 0;
         y = 0;
