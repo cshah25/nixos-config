@@ -1,5 +1,3 @@
-# Run on merge requests and on branch pushes, without duplicate pipelines
-# when a branch has an open merge request.
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
@@ -11,8 +9,6 @@ check:
   image: nixos/nix:latest
   variables:
     NIX_CONFIG: "experimental-features = nix-command flakes"
-  # Evaluate every host without building it (full builds don't fit on shared runners).
-  # Not `nix flake check --no-build`: the Zen Betterfox preset reads a fetched file
-  # during evaluation, which --no-build forbids.
   script:
-    - nix eval --json .#checks.x86_64-linux --apply 'builtins.mapAttrs (_: c: c.drvPath)'
+    - |
+      nix eval --json .#checks.x86_64-linux --apply 'builtins.mapAttrs (_: c: c.drvPath)'
