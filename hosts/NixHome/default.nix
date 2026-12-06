@@ -29,9 +29,9 @@
     };
     monitors = [
       {
-        make = "Dell Inc.";
-        model = "DELL P2722HE";
-        serial = "6G38GP3";
+        make = "Samsung Electric Company";
+        model = "S27R35x";
+        serial = "H4UR301432";
         width = 1920;
         height = 1080;
         refresh = 60;
