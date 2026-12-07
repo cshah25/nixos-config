@@ -15,7 +15,7 @@
     programs.zsh.enable = true;
     programs.dconf.enable = true;
     programs.nix-ld.enable = true;
-    # Extra libraries for prebuilt binaries (e.g. .NET GUI apps); adds to nix-ld's default set
+    # extra libs for prebuilt binaries (.NET GUI apps etc)
     programs.nix-ld.libraries = lib.optionals config.sys.development.enable [
       pkgs.fontconfig
       pkgs.freetype

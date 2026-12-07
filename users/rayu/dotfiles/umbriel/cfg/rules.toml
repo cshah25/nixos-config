@@ -1,15 +1,13 @@
-# ─── Window & Layer Rules ───
-
-# Blur behind every window (Mango blur=1)
+# blur behind windows (mango blur=1)
 [[window_rule]]
 blur = true
 
-# A lone window fills the screen (Mango's scroller_default_proportion_single default)
+# single window fills the screen, like mango
 [[window_rule]]
 match.is_alone = true
 default_scrolling_extent = 1.0
 
-# Noctalia's own settings window and Umbriel's screen-share picker float
+# float noctalia settings and the screen share picker
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
 default_floating = true
@@ -25,8 +23,8 @@ default_floating_size_px = { width = 800, height = 600 }
 # match.app_id = "^(zen|code|firefox|equibop)$"
 # opacity = 1.0
 
-# Noctalia layer surfaces: Mango had blur_layer=0, so no layer blur.
-# To get Noctalia's frosted panels, uncomment:
+# no blur on noctalia layers (mango had blur_layer=0).
+# uncomment for frosted panels:
 # [[layer_rule]]
 # match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
 # blur = true

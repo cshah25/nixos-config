@@ -6,7 +6,6 @@
 }:
 
 let
-  # Base packages
   basePackages = with pkgs; [
     tree
     bat

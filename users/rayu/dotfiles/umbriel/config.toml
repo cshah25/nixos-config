@@ -1,8 +1,7 @@
-# ─── Umbriel Main Configuration ───
 # https://docs.noctalia.dev/umbriel/
-# Ported from dotfiles/mango. Check edits with `umbriel config validate`.
+# Ported from mango. Check edits with `umbriel config validate`.
 
-# Tables merge by key; display.toml is generated from sys.monitors in umbriel.nix
+# tables merge by key, display.toml is generated from sys.monitors in umbriel.nix
 [include]
 files = [
   "cfg/env.toml",

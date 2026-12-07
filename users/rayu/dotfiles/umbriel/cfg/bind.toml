@@ -1,17 +1,15 @@
-# ─── Keybindings ───
-# Modifier: Mod = SUPER (Windows / Mod key)
-# Defining [keybinds] replaces Umbriel's built-in set, so only these exist.
+# Defining [keybinds] replaces the built-in ones, so only these exist.
 # Actions: https://docs.noctalia.dev/umbriel/actions/
 [keybinds]
 
-# ─── Noctalia Shell Integration ───
+# Noctalia
 "Mod+Ctrl+Return" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Escape" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Shift+Q" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
 "Ctrl+Alt+Delete" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
 
-# ─── Audio & Media Controls (Noctalia IPC & brightnessctl/playerctl) ───
+# Audio, media, brightness
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
 "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
 "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
@@ -22,13 +20,13 @@
 "XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true, repeat = false }
 "XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true, repeat = false }
 
-# ─── Applications ───
+# Apps
 "Mod+Return" = { action = "spawn alacritty", repeat = false }
 "Mod+B" = { action = "spawn xdg-open http://", repeat = false }
 "Mod+C" = { action = "spawn code", repeat = false }
 "Mod+E" = { action = "spawn kitty --class yazi yazi", repeat = false }
 
-# ─── Window Actions ───
+# Windows
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
@@ -37,10 +35,9 @@
 "Mod+R" = { action = "config-reload", repeat = false }
 # "Mod+Shift+P" = "dpms-off"
 
-# ─── Mouse: Super+drag to move / right-drag to resize ───
-# Built into Umbriel (Mod+left-drag moves, Mod+right-drag resizes), no binds needed
+# Mouse: super+drag move/resize is built in
 
-# ─── Directional Focus (Arrow keys & Vim HJKL) ───
+# Focus (arrows / hjkl)
 "Mod+Left" = "window-focus-left"
 "Mod+Right" = "window-focus-right"
 "Mod+Up" = "window-focus-up"
@@ -52,7 +49,7 @@
 "Mod+Home" = "window-focus-left"
 "Mod+End" = "window-focus-right"
 
-# ─── Window Movement / Swap (Arrow keys & Vim HJKL) ───
+# Move / swap windows
 "Mod+Ctrl+Left" = "window-swap-left"
 "Mod+Ctrl+Right" = "window-swap-right"
 "Mod+Ctrl+Up" = "window-swap-up"
@@ -62,13 +59,13 @@
 "Mod+Ctrl+K" = "window-swap-up"
 "Mod+Ctrl+J" = "window-swap-down"
 
-# ─── Scroller: Proportions ───
+# Column widths
 "Mod+Equal" = "window-cycle-primary-extent"
 "Mod+Ctrl+Minus" = "window-set-primary-extent 0.5"
 "Mod+Shift+Minus" = "window-set-primary-extent 0.8"
 "Mod+Ctrl+F" = "window-set-primary-extent 1.0"
 
-# ─── Monitor Focus & Movement ───
+# Monitors
 "Mod+Shift+Left" = "output-focus-left"
 "Mod+Shift+Right" = "output-focus-right"
 "Mod+Shift+Up" = "output-focus-up"
@@ -78,7 +75,7 @@
 "Mod+Shift+Ctrl+Up" = "window-move-to-output-up"
 "Mod+Shift+Ctrl+Down" = "window-move-to-output-down"
 
-# ─── Workspaces (1–9) ───
+# Workspaces
 "Mod+1" = "workspace-switch 1"
 "Mod+2" = "workspace-switch 2"
 "Mod+3" = "workspace-switch 3"
@@ -101,15 +98,14 @@
 
 "Mod+Tab" = "workspace-focus-last"
 
-# ─── Overview (same as the 4-finger swipe) ───
+# Overview (same as the 4 finger swipe)
 "Mod+O" = { action = "overview-toggle", repeat = false }
 
-# ─── Screenshots (Noctalia) ───
+# Screenshots
 "Mod+Shift+1" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+Shift+2" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
 "Mod+Shift+3" = { action = "spawn noctalia msg screenshot-fullscreen all", repeat = false }
 "Mod+Shift+4" = { action = "spawn noctalia msg screenshot-fullscreen pick", repeat = false }
 
-# ─── Touchpad Gestures ───
-# Built in and not rebindable: 3-finger left/right scrolls the column strip,
-# 3-finger up/down switches workspace, 4-finger opens the overview.
+# Touchpad gestures are built in and can't be rebound: 3 finger left/right scrolls
+# columns, up/down switches workspace, 4 finger opens the overview.

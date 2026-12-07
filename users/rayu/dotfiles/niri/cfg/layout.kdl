@@ -2,8 +2,7 @@
         gaps 8 // Gap between windows
         center-focused-column "never" // Don’t auto-center focused column
 
-
-        // Matches mango border_px / focus_color / border_color
+        // same as mango's border settings
         focus-ring {
             width 1
             active-color "#7aa2f7"

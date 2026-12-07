@@ -21,14 +21,13 @@ let
     "set_mode ${lib.escapeShellArg (selector m)} ${toString m.width} ${toString m.height} ${builtins.toJSON hz}";
 
   # Steam launch option: hirefresh %command%
-  # Raises the monitors' refresh rate while the game runs and restores it on exit,
-  # so the desktop stays at the more stable everyday rate.
+  # bumps the refresh rate while the game runs and puts it back after
   hirefresh = pkgs.writeShellScriptBin "hirefresh" ''
     WLR=${pkgs.wlr-randr}/bin/wlr-randr
     JQ=${pkgs.jq}/bin/jq
 
     # set_mode <jq output selector> <width> <height> <refresh>
-    # Picks the advertised mode closest to <refresh> so wlr-randr gets an exact match.
+    # picks the closest advertised mode so wlr-randr gets an exact match
     set_mode() {
       local json out hz
       json=$("$WLR" --json) || return
@@ -66,8 +65,7 @@ in
     };
 
     # Launch option: gamemoderun %command%
-    # Switches the CPU to the performance governor while a game runs.
-    # GPU clocks are left to LACT so the two don't fight over the same setting.
+    # only does the CPU governor, LACT handles the GPU
     programs.gamemode = {
       enable = true;
       settings.general.renice = 10;

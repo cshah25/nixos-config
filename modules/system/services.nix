@@ -66,7 +66,7 @@
       services.ollama = {
         enable = true;
         package = pkgs.ollama-rocm;
-        # Free VRAM soon after use; a resident model starves games of VRAM
+        # unload models quickly, otherwise they eat VRAM while gaming
         environmentVariables.OLLAMA_KEEP_ALIVE = "1m";
       };
       services.open-webui = {
@@ -88,7 +88,7 @@
     })
     {
       services.flatpak.enable = true;
-      # Flatpak turns on fonts.fontDir, which rebuilds Xwayland with a font path; keep the cached one
+      # flatpak turns on fontDir which rebuilds xwayland, keep the cached one
       programs.xwayland.defaultFontPath = "";
       networking.firewall.enable = true;
     }

@@ -19,7 +19,7 @@
 
     users.${username} = {
       imports = [ ../../users/rayu ];
-      # Home Manager state follows the release the host was installed with
+      # same stateVersion as the host
       home.stateVersion = config.system.stateVersion;
     };
   };

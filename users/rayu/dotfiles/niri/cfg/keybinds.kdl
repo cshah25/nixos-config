@@ -1,10 +1,9 @@
 binds {
 
-    // ────────────── Keybindings ──────────────
     // https://github.com/YaLTeR/niri/wiki/Configuration:-Key-Bindings
-    // Mirrors dotfiles/mango/cfg/bind.conf — keep the two in sync.
+    // keep in sync with mango/cfg/bind.conf
 
-    // ─── Noctalia Shell Integration ───
+    // Noctalia
     // https://docs.noctalia.dev/getting-started/keybinds/
     Mod+Ctrl+Return                     hotkey-overlay-title="App Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+Alt+L                           hotkey-overlay-title="Lock Screen" { spawn-sh "noctalia msg session lock"; }
@@ -12,7 +11,7 @@ binds {
     Mod+Shift+Q                         hotkey-overlay-title="Control Center" { spawn-sh "noctalia msg panel-toggle control-center"; }
     Ctrl+Alt+Delete                     hotkey-overlay-title="Control Center" { spawn-sh "noctalia msg panel-toggle control-center"; }
 
-    // ─── Audio & Media Controls ───
+    // Audio, media, brightness
     XF86AudioRaiseVolume                allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
     XF86AudioLowerVolume                allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
     XF86AudioMute                       allow-when-locked=true { spawn-sh "noctalia msg volume-mute"; }
@@ -23,24 +22,24 @@ binds {
     XF86AudioNext                       allow-when-locked=true { spawn-sh "playerctl next"; }
     XF86AudioPrev                       allow-when-locked=true { spawn-sh "playerctl previous"; }
 
-    // ─── Applications ───
+    // Apps
     Mod+Return                          hotkey-overlay-title="Terminal: Alacritty" { spawn "alacritty"; }
     Mod+B                               hotkey-overlay-title="Default Browser" { spawn-sh "xdg-open http://"; }
     Mod+C                               hotkey-overlay-title="Editor: VSCode" { spawn "code"; }
     Mod+E                               hotkey-overlay-title="File Manager: Yazi" { spawn "kitty" "--class" "yazi" "yazi"; }
 
-    // ─── Window Actions ───
+    // Windows
     Mod+Q                               { close-window; }
     Mod+T                               { toggle-window-floating; }
     Mod+F                               { fullscreen-window; }
     Mod+W                               { toggle-column-tabbed-display; }
-    // Mod+Space (switch_layout in mango) has no niri equivalent
-    // Mod+R (reload_config in mango) not needed: niri reloads on save
+    // Mod+Space (switch_layout in mango) doesn't exist in niri
+    // Mod+R (reload_config in mango) isn't needed, niri reloads on save
     Mod+Shift+P                         { power-off-monitors; }
 
-    // Super+drag to move / Super+right-drag to resize is built into niri
+    // super+drag move/resize is built in
 
-    // ─── Directional Focus (Arrow keys & Vim HJKL) ───
+    // Focus (arrows / hjkl)
     Mod+Left                            { focus-column-left; }
     Mod+Right                           { focus-column-right; }
     Mod+Up                              { focus-window-up; }
@@ -52,7 +51,7 @@ binds {
     Mod+Home                            { focus-column-left; }
     Mod+End                             { focus-column-right; }
 
-    // ─── Window Movement / Swap (Arrow keys & Vim HJKL) ───
+    // Move / swap windows
     Mod+Ctrl+Left                       { move-column-left; }
     Mod+Ctrl+Right                      { move-column-right; }
     Mod+Ctrl+Up                         { move-window-up; }
@@ -62,13 +61,13 @@ binds {
     Mod+Ctrl+K                          { move-window-up; }
     Mod+Ctrl+J                          { move-window-down; }
 
-    // ─── Scroller: Proportions ───
+    // Column widths
     Mod+Equal                           { switch-preset-column-width; }
     Mod+Ctrl+Minus                      { set-column-width "50%"; }
     Mod+Shift+Minus                     { set-column-width "80%"; }
     Mod+Ctrl+F                          { set-column-width "100%"; }
 
-    // ─── Monitor Focus & Movement ───
+    // Monitors
     Mod+Shift+Left                      { focus-monitor-left; }
     Mod+Shift+Right                     { focus-monitor-right; }
     Mod+Shift+Up                        { focus-monitor-up; }
@@ -78,7 +77,7 @@ binds {
     Mod+Shift+Ctrl+Up                   { move-column-to-monitor-up; }
     Mod+Shift+Ctrl+Down                 { move-column-to-monitor-down; }
 
-    // ─── Workspaces (1–9) ───
+    // Workspaces
     Mod+1                               { focus-workspace 1; }
     Mod+2                               { focus-workspace 2; }
     Mod+3                               { focus-workspace 3; }
@@ -101,16 +100,16 @@ binds {
 
     Mod+Tab                             { focus-workspace-previous; }
 
-    // ─── Screenshots (Noctalia) ───
+    // Screenshots
     Mod+Shift+1                         { spawn-sh "noctalia msg screenshot-region"; }
     Mod+Shift+2                         { spawn-sh "noctalia msg screenshot-fullscreen"; }
     Mod+Shift+3                         { spawn-sh "noctalia msg screenshot-fullscreen all"; }
     Mod+Shift+4                         { spawn-sh "noctalia msg screenshot-fullscreen pick"; }
 
-    // Touchpad gestures: niri's built-in 3-finger swipes (scroll columns /
-    // switch workspaces) cover mango's gesturebinds; niri can't rebind them.
+    // niri's built-in 3 finger swipes already cover mango's gestures,
+    // and they can't be rebound anyway
 
-    // ─── Niri-only extras (no mango equivalent, no conflicts) ───
+    // Niri only
     Mod+Shift+Escape                    { show-hotkey-overlay; }
     Mod+O                               repeat=false { toggle-overview; }
     Mod+Ctrl+C                          { center-visible-columns; }
@@ -135,7 +134,7 @@ binds {
     Mod+Ctrl+WheelScrollRight           { move-column-right; }
     Mod+Ctrl+WheelScrollLeft            { move-column-left; }
 
-    // Emergency escape when a fullscreen app grabs all keys
-    // (moved off Mod+Escape, which is lock in mango)
+    // escape hatch for when a fullscreen app grabs all keys
+    // (not Mod+Escape since that's lock in mango)
     Mod+Alt+Escape                      allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 }

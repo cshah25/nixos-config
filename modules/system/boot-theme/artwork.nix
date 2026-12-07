@@ -1,12 +1,11 @@
-# Shared NixOS snowflake artwork for the Limine and Plymouth themes
+# NixOS snowflake shared by the limine and plymouth themes
 { lib }:
 
 rec {
-  # Lambda arm from the official nix-snowflake.svg (nixos-icons), with its
-  # original transforms so the rendered logo matches upstream exactly
+  # lambda path from the official nix-snowflake.svg, with its original transforms
   lambda = "m 309.54892,-710.38827 122.19683,211.67512 -56.15706,0.5268 -32.6236,-56.8692 -32.85645,56.5653 -27.90237,-0.011 -14.29086,-24.6896 46.81047,-80.4901 -33.22946,-57.8257 z";
 
-  # Arm k sits at k * 60deg clockwise; dark and light alternate
+  # arm k is rotated k*60deg, dark and light alternate
   arms = [
     {
       rot = "";
@@ -51,11 +50,10 @@ rec {
     </linearGradient>
   '';
 
-  # The logo's own coordinate system: its 501.56 x 501.56 box starts at (0, 0)
+  # logo's own coordinates, a 501.56 square starting at 0,0
   logoBox = "0 0 501.56251 501.56249";
   logoExtent = 501.56251;
 
-  # Maps upstream path coordinates into logoBox
   logoGroup = body: ''
     <g transform="translate(-156.41121,933.30685)">
       <g transform="matrix(0.99994059,0,0,0.99994059,-0.06321798,33.188377)">

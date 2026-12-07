@@ -30,10 +30,10 @@ in
         secureBoot.enable = true;
       };
       boot.loader.efi.canTouchEfiVariables = lib.mkDefault true;
-      # Hosts pick a CPU-tuned kernel from pkgs.cachyosKernels.*
+      # hosts pick their kernel from pkgs.cachyosKernels.*
       boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
 
-      # pinned: builds against the flake's own nixpkgs so the binary cache hits
+      # pinned uses the flake's nixpkgs so it hits the cache
       nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
     }
 

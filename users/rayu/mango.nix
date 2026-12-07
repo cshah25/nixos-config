@@ -26,15 +26,15 @@ let
 
   '';
 
-  # Static config files link straight into the repo, so edits apply without a rebuild
-  # (adding or removing a file in dotfiles/mango/cfg still needs one)
+  # symlinked to the repo so edits apply without a rebuild
+  # (adding/removing files still needs one)
   repoLink =
     path: config.lib.file.mkOutOfStoreSymlink "${flakeDir}/users/rayu/dotfiles/mango/${path}";
   cfgFiles = lib.mapAttrs' (
     name: _: lib.nameValuePair "mango/cfg/${name}" { source = repoLink "cfg/${name}"; }
   ) (builtins.readDir ./dotfiles/mango/cfg);
 
-  # Rendered from sys.monitors in the host config
+  # generated from sys.monitors
   monitorRule =
     m:
     "monitor_rule="
@@ -57,7 +57,7 @@ in
   xdg.configFile = cfgFiles // {
     "mango/config.conf".source = repoLink "config.conf";
     "mango/cfg/autostart.conf".text = ''
-      # ─── Startup Applications ───
+      # Startup apps
       exec_once=${autostartScript}
     '';
 

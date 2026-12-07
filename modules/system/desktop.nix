@@ -9,7 +9,7 @@
 
 let
   cfg = config.sys.desktop;
-  # Standalone Wayland compositors paired with the Noctalia shell
+  # standalone wayland compositors, used with noctalia
   tiling = cfg.niri.enable || cfg.mango.enable || cfg.umbriel.enable;
 in
 {
@@ -32,27 +32,25 @@ in
   };
 
   config = lib.mkIf (cfg.plasma.enable || cfg.gnome.enable || tiling) {
-    # X server only for the full DEs; standalone Wayland compositors run XWayland themselves
+    # X only for plasma/gnome, the wayland compositors run xwayland themselves
     services.xserver.enable = cfg.plasma.enable || cfg.gnome.enable;
 
-    # Both default to services.xserver.enable, but Wayland sessions need them too
+    # these default to xserver.enable, wayland sessions need them too
     services.libinput.enable = true;
     gtk.iconCache.enable = true;
 
-    # Use SDDM when KDE Plasma is enabled
     services.displayManager.sddm.enable = lib.mkDefault cfg.plasma.enable;
     services.desktopManager.plasma6.enable = cfg.plasma.enable;
 
-    # Use GDM when GNOME is enabled
     services.displayManager.gdm.enable = lib.mkDefault (cfg.gnome.enable && !cfg.plasma.enable);
     services.desktopManager.gnome.enable = cfg.gnome.enable;
 
-    # Plasma and GNOME each set their own SSH askpass; prefer GNOME's since gnome-keyring is always on
+    # plasma and gnome both set an askpass, use gnome's since the keyring is always on
     programs.ssh.askPassword = lib.mkIf (cfg.plasma.enable && cfg.gnome.enable) (
       lib.mkForce "${pkgs.seahorse}/libexec/seahorse/ssh-askpass"
     );
 
-    # Use Noctalia Greeter for standalone compositors (Niri, Mango, Umbriel) when no full DE is active
+    # noctalia greeter for niri/mango/umbriel when there's no full DE
     services.displayManager.noctalia-greeter = {
       enable = lib.mkDefault (tiling && !cfg.plasma.enable && !cfg.gnome.enable);
       passwordlessSyncUsers = [ username ];
@@ -70,10 +68,10 @@ in
     services.upower.enable = lib.mkDefault tiling;
 
     programs.mango.enable = cfg.mango.enable;
-    # Also installs xdg-desktop-portal-umbriel for screen sharing and registers the greeter session
+    # also sets up the umbriel portal and greeter session
     programs.umbriel.enable = cfg.umbriel.enable;
 
-    # Configure xdg portal for Mango WM screen sharing & desktop integration
+    # portal for mango screen sharing
     xdg.portal = lib.mkIf cfg.mango.enable {
       enable = true;
       wlr = {

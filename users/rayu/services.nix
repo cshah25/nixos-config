@@ -16,7 +16,6 @@
 
     Service = {
       Type = "notify";
-      # Create the local mount directory if it doesn't exist
       ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p %h/OneDrive";
       ExecStart = ''
         ${pkgs.rclone}/bin/rclone mount \

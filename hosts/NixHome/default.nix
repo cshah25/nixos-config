@@ -14,7 +14,7 @@
     inputs.nixos-hardware.nixosModules.common-pc-ssd
   ];
 
-  # btrfs zstd compression (merged with subvol options from hardware-configuration.nix)
+  # zstd compression, merged with the subvol options from hardware-configuration.nix
   fileSystems."/".options = [ "compress=zstd" "noatime" ];
   fileSystems."/home".options = [ "compress=zstd" "noatime" ];
   fileSystems."/nix".options = [ "compress=zstd" "noatime" ];
@@ -74,13 +74,13 @@
 
   system.stateVersion = "25.11";
 
-  # BORE for gaming responsiveness; i7-12700K has AVX-512 fused off, so v3 is the highest tier
+  # BORE for gaming. 12700K has AVX-512 fused off so v3 is the max
   boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-x86_64-v3;
 
-  # gfx1101 isn't on ROCm's official support list
+  # gfx1101 isn't officially supported by ROCm
   services.ollama.rocmOverrideGfx = "11.0.1";
 
-  # Magic packets are handled by the NIC, so no firewall port is needed
+  # WoL is handled by the NIC, no firewall port needed
   networking.interfaces.enp7s0.wakeOnLan.enable = true;
 
   fileSystems."/mnt/storage" = {
@@ -108,7 +108,7 @@
     ];
   };
 
-  # Nextcloud client sync folder (localPath=/mnt/storage2/Nextcloud/)
+  # nextcloud sync folder
   fileSystems."/mnt/storage2/Nextcloud" = {
     device = "/dev/disk/by-label/STORAGE2";
     fsType = "btrfs";
@@ -162,7 +162,7 @@
       };
   };
 
-  # The YAML generator quotes the curve's temperature keys ('40'), but LACT only accepts integers
+  # LACT wants integer temp keys but the YAML generator quotes them
   environment.etc."lact/config.yaml".source = lib.mkForce (
     pkgs.runCommand "lact-config.yaml" { } ''
       sed -E "s/^( +)'([0-9]+)':/\\1\\2:/" ${

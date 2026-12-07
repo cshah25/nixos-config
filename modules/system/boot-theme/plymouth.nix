@@ -10,7 +10,7 @@ let
     logoBox
     ;
 
-  # Logo canvas padded by 30% on each side, leaving room for the blur to fall off
+  # pad the logo canvas 30% each side so the blur has room
   glowBox = "-150.47 -150.47 802.5 802.5";
 
   svgs =
@@ -78,8 +78,7 @@ let
       '';
     };
 
-  # Logo layers come in two sizes so the script never has to shrink an image
-  # far (plymouth only interpolates); everything else is rendered once
+  # two sizes of the logo layers since plymouth can't shrink images well
   sizes = {
     halo = 512;
     bar = 800;
@@ -96,7 +95,7 @@ let
     name: svg:
     let
       src = pkgs.writeText "${name}.svg" svg;
-      # The glow canvas is 1.6x the logo's, so it lines up when scaled to match
+      # glow canvas is 1.6x the logo so it lines up after scaling
       glowScale = if name == "glow" then 1.6 else 1;
     in
     if sizes ? ${name} then
@@ -124,7 +123,7 @@ let
 
         ${lib.concatStrings (lib.mapAttrsToList render svgs)}
 
-        # Soften the glow into a halo around the snowflake
+        # blur the glow into a halo
         magick $dir/glow-sm.png -channel A -blur 0x14 +channel $dir/glow-sm.png
         magick $dir/glow-lg.png -channel A -blur 0x28 +channel $dir/glow-lg.png
 
@@ -149,7 +148,7 @@ in
       themePackages = [ theme ];
     };
 
-    # Keep kernel and initrd chatter off the splash
+    # hide kernel/initrd messages on the splash
     consoleLogLevel = 3;
     kernelParams = [
       "quiet"

@@ -1,4 +1,4 @@
-    // Named workspaces always exist and sit above the dynamic ones
+    // named workspaces always exist, above the dynamic ones
     workspace "chat"
     workspace "music"
 

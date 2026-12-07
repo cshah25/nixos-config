@@ -11,7 +11,7 @@
     inputs.nixos-hardware.nixosModules.dell-precision-5570
   ];
 
-  # btrfs zstd compression (merged with subvol options from hardware-configuration.nix)
+  # zstd compression, merged with the subvol options from hardware-configuration.nix
   fileSystems."/".options = [ "compress=zstd" "noatime" ];
   fileSystems."/home".options = [ "compress=zstd" "noatime" ];
   fileSystems."/nix".options = [ "compress=zstd" "noatime" ];
@@ -64,13 +64,12 @@
 
   system.stateVersion = "25.11";
 
-  # Ryzen 7 250 is Zen 4 (Hawk Point); EEVDF is CachyOS's general-purpose default
+  # Zen 4, EEVDF is the cachyos default anyway
   boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto-x86_64-v3;
 
   systemd.services.NetworkManager-wait-online.enable = false;
 
-  # Install Limine at the UEFI fallback path (EFI/BOOT/BOOTX64.EFI) instead of relying on
-  # a firmware boot entry, so this drive boots when moved between the Dell and the ThinkPad
+  # Install limine to the fallback EFI path so the drive boots in both the Dell and the ThinkPad
   boot.loader.efi.canTouchEfiVariables = false;
   boot.loader.limine.efiInstallAsRemovable = true;
 

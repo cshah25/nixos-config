@@ -1,7 +1,7 @@
-// NixOS Snowflake: six lambdas fly in and lock into the snowflake, then a
-// highlight chases around the arms while the system boots.
+// Six lambdas fly in and form the snowflake, then a highlight goes round the arms
+// while booting.
 
-// ---- Layout ----
+// Layout
 
 screen_x = Window.GetX();
 screen_y = Window.GetY();
@@ -16,8 +16,7 @@ halo_size = Math.Int(logo_size * 3.4);
 center_x = screen_x + screen_w / 2;
 center_y = screen_y + screen_h * 0.44;
 
-// Pick the asset closest above the target size; plymouth only interpolates, so
-// scaling far down would alias the edges
+// use the next size up, plymouth only interpolates so shrinking a lot looks jagged
 if (logo_size <= 320)
     asset = "-sm";
 else
@@ -37,7 +36,7 @@ fun ease_out_cubic(p) {
     return 1 - q * q * q;
 }
 
-// Overshoots slightly past 1 before settling, so the arms snap into place
+// overshoots a bit so the arms snap into place
 fun ease_out_back(p) {
     s = 1.3;
     q = p - 1;
@@ -49,7 +48,7 @@ fun place(sprite, image, x, y) {
     sprite.SetY(y - image.GetHeight() / 2);
 }
 
-// ---- Sprites ----
+// Sprites
 
 halo_image = Image("halo.png").Scale(halo_size, halo_size);
 halo = Sprite(halo_image);
@@ -63,7 +62,7 @@ place(glow, glow_image, center_x, center_y);
 glow.SetZ(2);
 glow.SetOpacity(0);
 
-// Direction from the logo centre to arm 0's centroid, in screen space
+// direction from the logo centre to arm 0's centroid
 arm_base_angle = 116.83 * Math.Pi / 180;
 fly_distance = logo_size * 0.55;
 
@@ -106,10 +105,10 @@ bar = Sprite();
 bar.SetPosition(bar_x, bar_y, 11);
 bar.SetOpacity(0);
 
-// Shutdown and reboot report no meaningful progress
+// shutdown/reboot don't report useful progress
 show_progress = Plymouth.GetMode() == "boot";
 
-// ---- Animation ----
+// Animation
 
 time = 0;
 progress_target = 0;
@@ -130,12 +129,12 @@ fun refresh_callback() {
 
     halo.SetOpacity(ease_out_cubic(clamp(time / 1.4, 0, 1)));
 
-    // Glow arrives as the arms lock in, then breathes
+    // glow fades in as the arms lock, then pulses
     glow_in = ease_out_cubic(clamp((time - 1.0) / 0.8, 0, 1));
     breath = 0.62 + 0.25 * Math.Sin((time - 1.0) * 2 * Math.Pi / 3.2);
     glow.SetOpacity(glow_in * breath);
 
-    // A highlight chasing clockwise round the arms
+    // highlight going clockwise round the arms
     shine_in = clamp((time - 1.5) / 0.6, 0, 1);
     phase = (time - 1.5) * 2 * Math.Pi / 2.0;
     for (k = 0; k < 6; k++) {
@@ -169,7 +168,7 @@ fun progress_callback(duration, progress) {
 
 Plymouth.SetBootProgressFunction(progress_callback);
 
-// ---- Password and question prompts ----
+// Password and question prompts
 
 field_w = Math.Int(360 * ui);
 field_h = Math.Int(48 * ui);
@@ -240,7 +239,7 @@ Plymouth.SetDisplayPasswordFunction(display_password_callback);
 Plymouth.SetDisplayQuestionFunction(display_question_callback);
 Plymouth.SetDisplayNormalFunction(hide_prompt);
 
-// ---- Messages ----
+// Messages
 
 message_sprite = Sprite();
 message_sprite.SetZ(20);

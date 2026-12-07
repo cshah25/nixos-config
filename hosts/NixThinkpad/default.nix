@@ -58,24 +58,23 @@
 
   system.stateVersion = "25.11";
 
-  # Ryzen 7 250 is Zen 4 (Hawk Point); EEVDF is CachyOS's general-purpose default
+  # Zen 4, EEVDF is the cachyos default anyway
   boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto-zen4;
 
   systemd.services.NetworkManager-wait-online.enable = false;
 
-  # Pin the Wi-Fi regulatory domain to Canada. Without it the regdom falls back to WORLD (00)
-  # at the start of every roam, which disables 6 GHz and makes roams to 6 GHz eduroam APs fail
+  # Pin regdom to CA. Otherwise it drops to WORLD on every roam, which disables 6 GHz
+  # and roaming to 6 GHz eduroam APs fails
   hardware.wirelessRegulatoryDatabase = true;
   boot.extraModprobeConfig = ''
     options cfg80211 ieee80211_regdom=CA
   '';
 
-  # Install Limine at the UEFI fallback path (EFI/BOOT/BOOTX64.EFI) instead of relying on
-  # a firmware boot entry, so this drive boots when moved between the Dell and the ThinkPad
+  # Install limine to the fallback EFI path so the drive boots in both the Dell and the ThinkPad
   boot.loader.efi.canTouchEfiVariables = false;
   boot.loader.limine.efiInstallAsRemovable = true;
 
-  # The E14's mic-mute LED stays lit even when the mic is unmuted
+  # mic-mute LED stays on even when the mic isn't muted
   systemd.services.disable-mute = {
     description = "Disable Mute LED";
     wantedBy = [ "multi-user.target" ];
@@ -89,8 +88,8 @@
       RemainAfterExit = true;
     };
   };
-  # Turn the keyboard backlight off after 30s without input and restore the previous level on activity.
-  # swayidle honours idle inhibitors, so it stays lit while wayland-pipewire-idle-inhibit holds one (audio playing)
+  # Keyboard backlight off after 30s idle, back on with input.
+  # swayidle respects idle inhibitors, so it stays on while audio is playing
   systemd.user.services.kbd-backlight-idle =
     let
       kbd = "${pkgs.brightnessctl}/bin/brightnessctl --quiet --device=tpacpi::kbd_backlight";
@@ -105,7 +104,7 @@
         Restart = "on-failure";
       };
     };
-  # btrfs zstd compression (merged with subvol options from hardware-configuration.nix)
+  # zstd compression, merged with the subvol options from hardware-configuration.nix
   fileSystems."/".options = [ "compress=zstd" "noatime" ];
   fileSystems."/home".options = [ "compress=zstd" "noatime" ];
   fileSystems."/nix".options = [ "compress=zstd" "noatime" ];

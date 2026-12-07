@@ -10,9 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
-      # Evaluate every host without building it (full builds don't fit on free runners).
-      # Not `nix flake check --no-build`: the Zen Betterfox preset reads a fetched file
-      # during evaluation, which --no-build forbids.
+      # Only evaluate the hosts, full builds don't fit on the free runners.
+      # (flake check --no-build doesn't work, betterfox reads a fetched file during eval)
       - name: Evaluate hosts
         run: |
           nix eval --json .#checks.x86_64-linux --apply 'builtins.mapAttrs (_: c: c.drvPath)'

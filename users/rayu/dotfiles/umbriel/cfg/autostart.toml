@@ -1,7 +1,6 @@
-# ─── Startup Applications ───
-# umbriel.service already imports the session environment into systemd/D-Bus and
-# starts graphical-session.target before these run, so Mango's env/portal steps aren't needed.
-# Each entry runs through /bin/sh. Changes need an Umbriel restart.
+# umbriel.service already imports the env and starts graphical-session.target,
+# so mango's env/portal steps aren't needed here.
+# Runs through /bin/sh, restart umbriel after changing.
 [general]
 autostart = [
   "noctalia",

@@ -19,13 +19,12 @@ let
     else if isGnome then
       [ "org.gnome.Nautilus.desktop" ]
     else
-      [ "yazi.desktop" ]; # tiling WMs: Mango, Niri
+      [ "yazi.desktop" ]; # niri, mango, umbriel
 
-  # Target desktop files
   codeEditor = [ "code.desktop" ];
   browser = [ "zen-beta.desktop" ];
 
-  # Helper function to bulk-assign a list of MIME types to a handler
+  # assign a list of mime types to one handler
   setMimes =
     mimes: handler:
     builtins.listToAttrs (
@@ -35,7 +34,6 @@ let
       }) mimes
     );
 
-  # Browser-related MIME types and protocols
   browserMimes = [
     "text/html"
     "application/xhtml+xml"
@@ -46,7 +44,6 @@ let
     "x-scheme-handler/unknown"
   ];
 
-  # Code & configuration file MIME types
   codeMimes = [
     "text/plain"
     "text/markdown"
@@ -98,7 +95,7 @@ in
       ]
     else if isGnome then
       [
-        # GNOME installs Nautilus system-wide; add file-roller for archive handling
+        # nautilus already comes with gnome
         pkgs.nautilus
         pkgs.file-roller
         pkgs.papers
@@ -107,7 +104,7 @@ in
       ]
     else
       [
-        # Tiling WMs (Mango, Niri)
+        # niri, mango, umbriel
         pkgs.file-roller
         pkgs.papers
         pkgs.loupe

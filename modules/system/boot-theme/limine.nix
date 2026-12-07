@@ -12,11 +12,11 @@ let
   dims = map lib.toInt (lib.splitString "x" cfg.resolution);
   width = builtins.elemAt dims 0;
   height = builtins.elemAt dims 1;
-  # Limine's 8x16 font is unreadably small at 4K; double it there
+  # default font is tiny at 4K, double it
   hiDpi = height >= 2000;
 
-  # Layout, in fractions of the screen height. Limine centres the menu
-  # vertically, so the logo and wordmark sit in the band above it.
+  # Layout as fractions of screen height. The menu is centered vertically,
+  # so the logo and wordmark go above it.
   logoSize = 0.17 * height;
   logoY = 0.225 * height;
   wordmarkY = 0.365 * height;
@@ -25,7 +25,7 @@ let
   num = x: toString (builtins.floor x);
   centreX = width / 2.0;
   logoScale = logoSize / art.logoExtent;
-  # Places logoBox so its centre lands on (centreX, logoY) at logoSize
+  # centre logoBox on (centreX, logoY) at logoSize
   logoTransform = "translate(${toString (centreX - logoSize / 2)},${
     toString (logoY - logoSize / 2)
   }) scale(${toString logoScale})";
@@ -82,7 +82,7 @@ let
       }
       ''
         rsvg-convert ${wallpaperSvg} -o wall.png
-        # A touch of noise dithers the dark gradients so they don't band
+        # bit of noise so the dark gradient doesn't band
         magick wall.png -attenuate 0.12 +noise Gaussian -strip $out
       '';
 in
@@ -94,7 +94,7 @@ in
   };
 
   config.boot.loader.limine = {
-    # Keeps the centred menu short enough to clear the logo
+    # keep the menu short so it doesn't overlap the logo
     maxGenerations = lib.mkDefault 10;
 
     style = {
@@ -104,15 +104,14 @@ in
 
       interface = {
         inherit (cfg) resolution;
-        # The wallpaper carries the wordmark; a blank branding keeps the default out
+        # wordmark is in the wallpaper, blank branding hides the default one
         branding = " ";
         helpHidden = true;
       };
 
       graphicalTerminal = {
         font.scale = lib.mkIf hiDpi "2x2";
-        # Fully transparent, so text sits straight on the wallpaper. The selected
-        # entry is drawn reversed: a solid foreground bar with the text cut out.
+        # transparent so text sits on the wallpaper, the selected entry is drawn reversed
         background = "FF000000";
         foreground = "9FC3E8";
         brightForeground = "EAF4FF";

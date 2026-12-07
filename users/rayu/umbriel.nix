@@ -7,15 +7,15 @@
 }:
 
 let
-  # Static config files link straight into the repo, so edits apply without a rebuild
-  # (adding or removing a file in dotfiles/umbriel/cfg still needs one)
+  # symlinked to the repo so edits apply without a rebuild
+  # (adding/removing files still needs one)
   repoLink =
     path: config.lib.file.mkOutOfStoreSymlink "${flakeDir}/users/rayu/dotfiles/umbriel/${path}";
   cfgFiles = lib.mapAttrs' (
     name: _: lib.nameValuePair "umbriel/cfg/${name}" { source = repoLink "cfg/${name}"; }
   ) (builtins.readDir ./dotfiles/umbriel/cfg);
 
-  # Rendered from sys.monitors in the host config; identity form is "<make> <model> <serial>"
+  # generated from sys.monitors, identity is "<make> <model> <serial>"
   outputSection =
     m:
     let
@@ -34,7 +34,7 @@ in
     "umbriel/config.toml".source = repoLink "config.toml";
 
     "umbriel/cfg/display.toml".text = ''
-      # Mango xwayland_ignore_scale=1: X11 apps render at native resolution
+      # like mango's xwayland_ignore_scale=1, x11 apps render at native res
       [general]
       xwayland_native_resolution = true
 

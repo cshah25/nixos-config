@@ -15,10 +15,10 @@
       gcc
     ];
   };
-  # Home Manager owns init.lua (it adds its provider settings), so ours is appended to it
+  # HM writes init.lua itself, so ours gets appended
   programs.neovim.initLua = builtins.readFile ./dotfiles/nvim/init.lua;
 
-  # lua/ is linked straight into the repo, so edits apply without a rebuild
+  # lua/ is symlinked so edits apply without a rebuild
   xdg.configFile."nvim/lua".source =
     config.lib.file.mkOutOfStoreSymlink "${flakeDir}/users/rayu/dotfiles/nvim/lua";
 }

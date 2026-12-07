@@ -26,7 +26,7 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  # pkgs.stable: nixos-26.05 fallback for packages broken on unstable
+  # pkgs.stable (26.05) for stuff that's broken on unstable
   nixpkgs.overlays = [
     (final: prev: {
       stable = import inputs.nixpkgs-stable {
@@ -40,7 +40,7 @@
     "@wheel"
   ];
 
-  # nh: nicer rebuilds (`nh os switch`) plus weekly cleanup of old generations
+  # nh for nicer rebuilds + weekly gc
   programs.nh = {
     enable = true;
     flake = flakeDir;

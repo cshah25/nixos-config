@@ -13,13 +13,11 @@ let
     NOTIFY="${pkgs.libnotify}/bin/notify-send"
     QPDF="${pkgs.qpdf}/bin/qpdf"
 
-    # Require at least one file
     if [ $# -eq 0 ]; then
       "$NOTIFY" -u critical "Merge PDFs" "No files selected."
       exit 1
     fi
 
-    # Validate every selected file is a PDF
     for f in "$@"; do
       lower=''${f,,}
       if [[ "$lower" != *.pdf ]]; then
@@ -28,7 +26,6 @@ let
       fi
     done
 
-    # Choose a collision-safe output path next to the first selected file
     dir="$(dirname "$1")"
     base="merged"
     outfile="$dir/$base.pdf"
@@ -40,7 +37,7 @@ let
 
     "$NOTIFY" "Merge PDFs" "Merging $# files..."
 
-    # Use qpdf which handles restricted/encrypted PDFs much better than pdfunite
+    # qpdf handles encrypted pdfs way better than pdfunite
     if "$QPDF" --empty --pages "$@" -- "$outfile" > /tmp/merge-pdfs.log 2>&1; then
       "$NOTIFY" "Merge PDFs" "Created $(basename "$outfile")"
     else
@@ -49,15 +46,14 @@ let
     fi
   '';
 
-  # Nextcloud client sync folder differs per host; fall back to the client's default
+  # sync folder is in a different place on each host
   nextcloudDir =
     lib.findFirst (d: osConfig.fileSystems ? ${d}) "${config.home.homeDirectory}/Nextcloud" [
       "/mnt/storage2/Nextcloud" # NixHome
       "/mnt/storage/Nextcloud" # NixThinkpad
     ];
 
-  # `d` normally moves to trash, which fails inside the trash view (trash://).
-  # There, delete permanently instead.
+  # d (trash) fails inside the trash, so delete permanently there
   smartRemove = pkgs.writeTextDir "main.lua" ''
     --- @sync entry
     return {
@@ -82,7 +78,7 @@ in
   programs.yazi = {
     enable = true;
     enableZshIntegration = true;
-    shellWrapperName = "y"; # `y` opens yazi and cd's to its last directory on exit
+    shellWrapperName = "y"; # y = yazi that cd's to where you left off
 
     settings.mgr = {
       show_hidden = false;
@@ -90,8 +86,18 @@ in
       sort_dir_first = true;
     };
 
-    # Catppuccin Mocha colors (matches Alacritty). The preset theme leaves the mode
-    # text at the default fg, which is unreadable on the light blue badge.
+    # open/reveal aren't orphaned by default on linux, so apps died when yazi closed
+    settings.opener = {
+      open = [
+        { run = "xdg-open %s1"; desc = "Open"; orphan = true; }
+      ];
+      reveal = [
+        { run = "xdg-open %d1"; desc = "Reveal"; orphan = true; }
+        { run = "clear; exiftool %s1; echo 'Press enter to exit'; read _"; desc = "Show EXIF"; block = true; }
+      ];
+    };
+
+    # catppuccin mocha, the default mode text was unreadable
     theme = {
       mode = {
         normal_main = { fg = "#1e1e2e"; bg = "#89b4fa"; bold = true; };
@@ -116,7 +122,7 @@ in
     plugins.smart-remove = smartRemove;
 
     keymap.mgr.prepend_keymap = [
-      # Favorites (g + key)
+      # Favorites
       (bookmark [ "n" ] nextcloudDir "Go to Nextcloud")
       (bookmark [ "r" ] "${nextcloudDir}/Resumes" "Go to Nextcloud/Resumes")
       (bookmark [ "N" ] "${nextcloudDir}/Documents" "Go to Nextcloud/Documents")
@@ -127,13 +133,11 @@ in
         desc = "Trash selected files (permanently delete inside trash)";
       }
       {
-        # Ported from the old Thunar "Open Terminal Here" action
         on = [ "T" ];
         run = "shell --orphan -- alacritty --working-directory \"$PWD\"";
         desc = "Open terminal here";
       }
       {
-        # Ported from the old Thunar "Merge PDFs" action (select files with <Space> first)
         on = [ "M" "p" ];
         run = "shell -- ${mergePdfsScript} \"$@\"";
         desc = "Merge selected PDFs";
@@ -141,9 +145,7 @@ in
     ];
   };
 
-  # Alacritty has no terminal image protocol, so yazi falls back to blocky chafa
-  # previews there. Kitty supports the kitty graphics protocol for sharp previews,
-  # so the GUI launcher / Mod+E run yazi inside kitty.
+  # kitty for yazi since alacritty can't show images
   programs.kitty = {
     enable = true;
     themeFile = "Catppuccin-Mocha";
@@ -154,7 +156,7 @@ in
     settings.confirm_os_window_close = 0;
   };
 
-  # GUI launcher so `xdg-open <dir>`, browsers' "show in folder", etc. open yazi in a terminal
+  # so opening a folder from other apps uses yazi
   xdg.desktopEntries.yazi = {
     name = "Yazi";
     genericName = "File Manager";

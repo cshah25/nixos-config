@@ -1,22 +1,21 @@
-# ─── Layout & Window Appearance ───
-# Default layout across all workspaces (Mango scroller)
+# Default layout (scroller, like mango)
 [layout]
 mode = "scrolling"
-# Window gaps (8px matching Niri); Umbriel uses one gap for inner and outer
+# 8px gaps like niri, umbriel only has one gap value
 gap = 8
-# Cycled by Mod+Equal; same widths as the Mod+Ctrl/Shift+Minus and Mod+Ctrl+F binds
+# cycled with Mod+Equal, same widths as the resize binds
 extent_presets = [0.5, 0.8, 1.0]
 
 [layout.scrolling]
-# Mango's scroller_default_proportion default
+# mango's default proportion
 default_extent_fraction = 0.9
 
-# Window borders & corner radius (5px matching Niri)
+# Borders and radius (5px like niri)
 [appearance]
 border_width = 1
 corner_radius = 5
 
-# Theme colors
+# Colors
 [colors]
 # root_color
 backdrop = "#1A1B26FF"

@@ -34,7 +34,7 @@ lib.mkIf osConfig.sys.development.enable {
     pkgs.nil # Nix
     pkgs.prisma-language-server # Prisma
     pkgs.texlab # LaTeX
-    pkgs.zathura # Minimal PDF viewer for LaTeX live preview
+    pkgs.zathura # PDF viewer for latex preview
     pkgs.gnumake
     pkgs.stable.texliveMedium
     pkgs.docker-compose

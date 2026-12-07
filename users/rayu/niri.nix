@@ -8,15 +8,15 @@
 }:
 
 let
-  # Static config files link straight into the repo, so edits apply without a rebuild
-  # (adding or removing a file in dotfiles/niri/cfg still needs one)
+  # symlinked to the repo so edits apply without a rebuild
+  # (adding/removing files still needs one)
   repoLink =
     path: config.lib.file.mkOutOfStoreSymlink "${flakeDir}/users/rayu/dotfiles/niri/${path}";
   cfgFiles = lib.mapAttrs' (
     name: _: lib.nameValuePair "niri/cfg/${name}" { source = repoLink "cfg/${name}"; }
   ) (builtins.readDir ./dotfiles/niri/cfg);
 
-  # Rendered from sys.monitors in the host config
+  # generated from sys.monitors
   outputBlock = m: ''
     output "${if m.output != null then m.output else "${m.make} ${m.model} ${m.serial}"}" {
         mode "${toString m.width}x${toString m.height}@${builtins.toJSON m.refresh}"

@@ -31,7 +31,7 @@
 
     initContent = ''
       [[ -f "$HOME/.config/secrets/api-keys.sh" ]] && source "$HOME/.config/secrets/api-keys.sh"
-      # Sourcing the p10k configuration file
+      # p10k config
       source ${./dotfiles/p10k.zsh}
 
       # Nix commands
