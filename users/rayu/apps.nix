@@ -20,7 +20,5 @@ lib.mkIf osConfig.sys.apps.enable {
     enable = true;
     # librewolf disables firefox accounts, turn it back on for self-hosted sync
     policies.DisableFirefoxAccounts = false;
-    # goes into librewolf.overrides.cfg
-    settings."identity.sync.tokenserver.uri" = "https://ffsync.vtechno.ca/1.0/sync/1.5";
   };
 }

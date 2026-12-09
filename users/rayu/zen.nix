@@ -72,10 +72,6 @@ in
       settings = {
         "network.trr.mode" = 5;
         "doh-rollout.disable-heuristics" = true;
-
-        # Self-hosted Firefox Sync (syncstorage-rs)
-        "identity.sync.tokenserver.uri" = "https://ffsync.vtechno.ca/1.0/sync/1.5";
-
         "zen.window-sync.enabled" = true;
         "zen.workspaces.continue-where-left-off" = true;
       };
