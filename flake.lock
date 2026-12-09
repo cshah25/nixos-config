@@ -101,11 +101,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792523821,
-        "narHash": "sha256-k5xyXb05fu1G49WeZkh0lMTadu7nAUp+41T6x2WxgEQ=",
+        "lastModified": 1796787588,
+        "narHash": "sha256-Dz/TFjH5Zx35ms7mGKeOnyAsJQtBUdHh/RZ0gqApG20=",
         "owner": "cshah25",
         "repo": "kapsule",
-        "rev": "6e94a3c3b9906a0713d94e2620afc7b0f9befc31",
+        "rev": "540e7bc09e6b0a67babc2f23d849d4ea916b223f",
         "type": "github"
       },
       "original": {
