@@ -48,6 +48,7 @@ lib.mkIf osConfig.sys.development.enable {
     pkgs.cargo
     pkgs.rustfmt
     pkgs.rust-analyzer
+    pkgs.cisco-packet-tracer_9
     inputs.kapsule.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.portwho.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
