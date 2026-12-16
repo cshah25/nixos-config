@@ -171,4 +171,5 @@
       } > $out
     ''
   );
+  environment.sessionVariables.WLR_RENDERER = "vulkan";
 }
