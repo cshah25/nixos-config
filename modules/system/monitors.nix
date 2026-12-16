@@ -45,6 +45,21 @@ let
         type = types.int;
         default = 0;
       };
+      hdr = mkOption {
+        type = types.bool;
+        default = false;
+        description = "Enable HDR on this output (mango only).";
+      };
+      hdrMaxLum = mkOption {
+        type = types.nullOr types.number;
+        default = null;
+        description = "Panel peak luminance in cd/m².";
+      };
+      hdrMaxAvgLum = mkOption {
+        type = types.nullOr types.number;
+        default = null;
+        description = "Panel max frame-average luminance in cd/m².";
+      };
     };
   };
 in

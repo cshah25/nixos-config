@@ -50,6 +50,7 @@
         scale = 2;
         x = 1920;
         y = 0;
+        hdr = true;
       }
     ];
     boot.theme.resolution = "1920x1080";

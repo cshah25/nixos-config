@@ -34,7 +34,7 @@ let
     name: _: lib.nameValuePair "mango/cfg/${name}" { source = repoLink "cfg/${name}"; }
   ) (builtins.readDir ./dotfiles/mango/cfg);
 
-  # generated from sys.monitors
+    # generated from sys.monitors
   monitorRule =
     m:
     "monitor_rule="
@@ -51,6 +51,9 @@ let
         "x:${toString m.x}"
         "y:${toString m.y}"
       ]
+      ++ lib.optional m.hdr "hdr:1"
+      ++ lib.optional (m.hdr && m.hdrMaxLum != null) "hdr_max_lum:${builtins.toJSON m.hdrMaxLum}"
+      ++ lib.optional (m.hdr && m.hdrMaxAvgLum != null) "hdr_max_avg_lum:${builtins.toJSON m.hdrMaxAvgLum}"
     );
 in
 {
@@ -63,6 +66,7 @@ in
 
     "mango/cfg/display.conf".text = ''
       xwayland_ignore_scale=1
+      ${lib.optionalString (lib.any (m: m.hdr) osConfig.sys.monitors) "env=WLR_RENDERER,vulkan"}
       ${lib.concatMapStringsSep "\n" monitorRule osConfig.sys.monitors}
     '';
   };
