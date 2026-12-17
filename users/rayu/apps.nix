@@ -14,6 +14,7 @@ lib.mkIf osConfig.sys.apps.enable {
     pkgs.nextcloud-talk-desktop
     pkgs.equibop
     pkgs.vlc
+    pkgs.kdePackages.dolphin
   ];
 
   programs.librewolf = {
