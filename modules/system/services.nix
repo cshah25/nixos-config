@@ -85,6 +85,18 @@
       };
 
       services.printing.enable = true;
+
+      hardware.sane = {
+        enable = true;
+        extraBackends = [ pkgs.sane-airscan ];
+
+        brscan5.enable = true;
+      };
+      
+      users.users.rayu.extraGroups = [ "scanner" "lp"];
+      environment.systemPackages = [
+        pkgs.simple-scan
+      ];
     })
     {
       services.flatpak.enable = true;

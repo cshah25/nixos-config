@@ -15,8 +15,6 @@ let
     }
     // extra;
 
-  # Space IDs (changing an ID re-creates the space and loses its tabs)
-  personalSpace = "d7e69647-9aae-4e3e-9dc8-b8537ae9568f";
 in
 
 {
@@ -89,25 +87,21 @@ in
       pinsForce = true;
       pins = {
         "WhatsApp" = {
-          id = "7b94c2ba-71b0-4458-b5ab-e69c8d1e9a7c";
           url = "https://web.whatsapp.com";
           isEssential = true;
           position = 101;
         };
         "GitHub" = {
-          id = "4533f482-33bb-49e7-ba84-39b9666669d6";
           url = "https://github.com";
           isEssential = true;
           position = 102;
         };
         "VTechno Git" = {
-          id = "abb36f64-492c-48c0-a575-00ee71f04d30";
           url = "https://git.vtechno.ca";
           isEssential = true;
           position = 103;
         };
         "VTechno Cloud" = {
-          id = "03b7541d-c819-412e-a01e-e38253970fdb";
           url = "https://cloud.vtechno.ca";
           isEssential = true;
           position = 104;
@@ -117,7 +111,6 @@ in
       spacesForce = true;
       spaces = {
         "Personal" = {
-          id = personalSpace;
           position = 1000;
           icon = "🏠";
           theme = {
