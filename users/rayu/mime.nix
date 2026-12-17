@@ -14,12 +14,10 @@ let
   audioPlayer = if isPlasma then [ "org.kde.elisa.desktop" ] else [ "org.gnome.Decibels.desktop" ];
   archiveManager = if isPlasma then [ "org.kde.ark.desktop" ] else [ "org.gnome.FileRoller.desktop" ];
   fileManager =
-    if isPlasma then
-      [ "org.kde.dolphin.desktop" ]
-    else if isGnome then
+    if isGnome then
       [ "org.gnome.Nautilus.desktop" ]
     else
-      [ "yazi.desktop" ]; # niri, mango, umbriel
+      [ "org.kde.dolphin.desktop" ];
 
   codeEditor = [ "code.desktop" ];
   browser = [ "zen-beta.desktop" ];
@@ -104,11 +102,8 @@ in
       ]
     else
       [
-        # niri, mango, umbriel
-        pkgs.file-roller
         pkgs.papers
         pkgs.loupe
-        pkgs.decibels
       ];
 
   xdg.mimeApps = {

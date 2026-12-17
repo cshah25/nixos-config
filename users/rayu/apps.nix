@@ -15,6 +15,7 @@ lib.mkIf osConfig.sys.apps.enable {
     pkgs.equibop
     pkgs.vlc
     pkgs.kdePackages.dolphin
+    pkgs.kdePackages.ark
   ];
 
   programs.librewolf = {
