@@ -53,6 +53,10 @@
       }
     ];
     boot.theme.resolution = "1920x1080";
+    boot.windows = {
+      enable = true;
+      espUuid = "1ade5a11-cdb3-4cd1-bc09-63845d550b78";
+    };
     gaming.enable = true;
     virtualisation.enable = true;
     apps.enable = true;
